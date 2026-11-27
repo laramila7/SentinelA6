@@ -1,250 +1,614 @@
 
-/* ==========================================
-   SENTINELA - CARDIOLOGIA PEDIÁTRICA
-   IDENTIDADE VISUAL: LAVANDA & CHAMPAGNE
-========================================== */
+/* =====================================================
+   SENTINELA | CARDIOLOGIA PEDIÁTRICA
+   IDENTIDADE: LAVANDA, ROXO E CHAMPAGNE
+   PERSONALIZAÇÃO GERAL DA INTERFACE
+===================================================== */
 
 :root {
-  /* ROXOS */
-  --roxo-principal: #66517F;
-  --roxo-escuro: #49385F;
-  --roxo-medio: #8873A3;
-  --lavanda: #A995BD;
-  --lilas-claro: #E9E0EF;
+  --roxo: #655080;
+  --roxo-escuro: #453454;
+  --roxo-medio: #85709F;
+  --lavanda: #B6A2CA;
+  --lavanda-claro: #EEE7F4;
 
-  /* BEGES */
-  --bege: #F2E8D9;
-  --bege-claro: #FAF7F1;
-  --champagne: #D8C5A5;
-  --bege-escuro: #9C8568;
+  --bege: #EDE0CD;
+  --champagne: #D8C3A2;
+  --creme: #FAF7F1;
+  --creme-escuro: #F3EDE3;
 
-  /* STATUS */
-  --verde: #E1F0E6;
-  --verde-texto: #387758;
-
-  --amarelo: #FFF0D5;
-  --amarelo-texto: #A57932;
-
-  --vermelho: #F8E3E3;
-  --vermelho-texto: #B84F58;
-
-  /* GERAIS */
-  --fundo: #F7F5F2;
   --branco: #FFFFFF;
-  --texto: #51485B;
-  --texto-suave: #92889A;
-  --borda: #EAE3EC;
+  --texto: #453D4D;
+  --texto-suave: #8D8394;
+  --borda: #E8DFEA;
 
-  --sombra: 0 5px 20px rgba(83, 65, 103, 0.08);
+  --verde: #E2F1E7;
+  --verde-texto: #397553;
+
+  --amarelo: #FFF1D8;
+  --amarelo-texto: #9C712F;
+
+  --vermelho: #F9E5E5;
+  --vermelho-texto: #B64E56;
+
+  --sombra: 0 4px 18px rgba(75, 54, 91, .07);
+  --sombra-forte: 0 7px 24px rgba(75, 54, 91, .12);
+
+  --raio: 15px;
 }
 
-/* CONFIGURAÇÃO GERAL */
+/* =========================
+   1. CONFIGURAÇÃO GERAL
+========================= */
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: 'Arial', sans-serif;
-  background: var(--fundo);
-  color: var(--texto);
   margin: 0;
-  padding: 0;
-  line-height: 1.6;
+  font-family: Arial, sans-serif;
+  background: var(--creme);
+  color: var(--texto);
+  line-height: 1.5;
 }
 
-/* CONTAINER PRINCIPAL */
-
-.container {
-  width: 92%;
-  max-width: 1100px;
-  margin: 30px auto;
-  background: var(--branco);
-  padding: 28px;
-  border-radius: 20px;
-  border: 1px solid var(--borda);
-  box-shadow: var(--sombra);
+main {
+  background: var(--creme);
 }
 
-/* TÍTULOS */
-
-h1, h2, h3, h4 {
+h1, h2, h3, h4, h5, h6 {
   color: var(--roxo-escuro);
   font-weight: 700;
-  letter-spacing: -0.4px;
 }
 
-h1 {
-  font-size: 28px;
+p, label, span {
+  color: inherit;
 }
 
-h2 {
-  font-size: 23px;
+small {
+  color: var(--texto-suave);
 }
 
-h3 {
-  font-size: 19px;
+/* =========================
+   2. CABEÇALHOS E NAVEGAÇÃO
+========================= */
+
+header,
+.navbar,
+nav,
+.topbar,
+.menu-superior {
+  background: var(--roxo-escuro);
+  color: white;
 }
 
-/* CAMPOS DE PREENCHIMENTO */
+header h1,
+header h2,
+header h3,
+.navbar *,
+nav *,
+.topbar * {
+  color: white;
+}
+
+nav a,
+.navbar a {
+  color: white;
+  transition: .25s ease;
+}
+
+nav a:hover,
+.navbar a:hover {
+  color: var(--bege);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--borda);
+  margin: 20px 0;
+}
+
+/* =========================
+   3. PAINÉIS E SEÇÕES
+========================= */
+
+.container,
+.card,
+.panel,
+.painel,
+section,
+article,
+.modal-content {
+  border-radius: var(--raio);
+}
+
+.container {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra);
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 1400px;
+  width: 95%;
+}
+
+.card,
+.panel,
+.painel {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: var(--sombra);
+  transition: .25s ease;
+}
+
+.card:hover,
+.panel:hover,
+.painel:hover {
+  border-color: var(--lavanda);
+  box-shadow: var(--sombra-forte);
+}
+
+/* =========================
+   4. CABEÇALHOS DOS PAINÉIS
+========================= */
+
+.card-header,
+.panel-header,
+.painel-header {
+  background: var(--lavanda-claro);
+  color: var(--roxo-escuro);
+  border-bottom: 1px solid var(--borda);
+  padding: 15px 20px;
+  border-radius: 14px 14px 0 0;
+  font-weight: 700;
+}
+
+/* =========================
+   5. ACESSO RÁPIDO AOS SETORES
+========================= */
+
+.acessos,
+.acesso-rapido,
+.quick-access {
+  background: var(--bege-claro, var(--creme-escuro));
+  border: 1px solid var(--bege);
+  border-radius: 17px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.acessos a,
+.acesso-rapido a,
+.quick-access a,
+.acessos button,
+.acesso-rapido button,
+.quick-access button {
+  background: var(--lavanda-claro);
+  color: var(--roxo-escuro);
+  border: 1px solid #D8C9E3;
+  border-radius: 11px;
+  padding: 11px 16px;
+  font-weight: 600;
+  transition: .25s ease;
+}
+
+.acessos a:hover,
+.acesso-rapido a:hover,
+.quick-access a:hover,
+.acessos button:hover,
+.acesso-rapido button:hover,
+.quick-access button:hover {
+  background: var(--roxo);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   6. FORMULÁRIOS
+========================= */
+
+form {
+  color: var(--texto);
+}
 
 input,
 select,
 textarea {
   width: 100%;
   padding: 13px 15px;
-  margin-top: 10px;
+  margin-top: 8px;
+  border: 1px solid #DED4E5;
   border-radius: 11px;
-  border: 1px solid var(--borda);
-  background: var(--bege-claro);
+  background: #FFFEFC;
   color: var(--texto);
-  font-size: 15px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
   outline: none;
-  transition: all 0.25s ease;
+  transition: .25s ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--lavanda);
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: var(--lavanda);
-  background: var(--branco);
-  box-shadow: 0 0 0 3px rgba(169, 149, 189, 0.18);
+  border-color: var(--roxo-medio);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(133, 112, 159, .15);
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #A99EAD;
+  color: #AAA0AE;
 }
-
-/* ÁREA DE TEXTO */
 
 textarea {
   min-height: 110px;
   resize: vertical;
 }
 
-/* BOTÕES */
+label {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--roxo-escuro);
+  font-size: 14px;
+  font-weight: 600;
+}
 
-button {
-  width: 100%;
-  padding: 13px 18px;
-  margin-top: 12px;
-  border-radius: 11px;
+/* =========================
+   7. BOTÕES PRINCIPAIS
+========================= */
+
+button,
+.btn,
+.botao {
   border: none;
-  background: var(--roxo-principal);
-  color: white;
-  font-size: 15px;
+  border-radius: 11px;
+  padding: 12px 17px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 10px rgba(102, 81, 127, 0.16);
+  transition: all .25s ease;
 }
 
-button:hover {
+button[type="submit"],
+.btn-primary,
+.btn-principal {
+  background: var(--roxo);
+  color: white;
+  box-shadow: 0 4px 10px rgba(101, 80, 128, .17);
+}
+
+button[type="submit"]:hover,
+.btn-primary:hover,
+.btn-principal:hover {
   background: var(--roxo-escuro);
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(73, 56, 95, 0.18);
 }
 
-button:active {
-  transform: scale(0.98);
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--lavanda);
+  outline-offset: 2px;
 }
 
-/* CARDS */
+/* =========================
+   8. BOTÕES SECUNDÁRIOS
+========================= */
 
-.card {
+.btn-secondary,
+.btn-secundario,
+.btn-info {
+  background: var(--lavanda-claro);
+  color: var(--roxo-escuro);
+  border: 1px solid #D8C9E3;
+}
+
+.btn-secondary:hover,
+.btn-secundario:hover,
+.btn-info:hover {
+  background: #DFD3E9;
+}
+
+/* =========================
+   9. BOTÕES DE ATUALIZAÇÃO
+========================= */
+
+.btn-atualizar,
+.btn-refresh {
+  background: var(--creme-escuro);
+  color: var(--roxo);
+  border: 1px solid var(--bege);
+}
+
+/* =========================
+   10. BOTÕES DE EXCLUSÃO
+========================= */
+
+.btn-danger,
+.btn-excluir,
+.btn-delete {
+  background: var(--vermelho);
+  color: var(--vermelho-texto);
+  border: 1px solid #F0CCCC;
+}
+
+.btn-danger:hover,
+.btn-excluir:hover,
+.btn-delete:hover {
+  background: #EACACA;
+}
+
+/* =========================
+   11. TABELAS
+========================= */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
   border: 1px solid var(--borda);
-  padding: 20px;
-  margin: 18px 0;
-  border-radius: 16px;
-  background: var(--branco);
-  box-shadow: var(--sombra);
-  transition: 0.25s ease;
 }
 
-.card:hover {
-  border-color: var(--lavanda);
-  box-shadow: 0 8px 24px rgba(83, 65, 103, 0.12);
+thead {
+  background: var(--lavanda-claro);
 }
 
-/* STATUS NORMAL */
+th {
+  background: var(--lavanda-claro);
+  color: var(--roxo-escuro);
+  padding: 15px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+}
 
-.verde {
+td {
+  padding: 14px;
+  color: var(--texto);
+  border-bottom: 1px solid #F0EBF2;
+  font-size: 14px;
+}
+
+tbody tr {
+  transition: .2s ease;
+}
+
+tbody tr:hover {
+  background: #FAF7FC;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================
+   12. IDENTIFICAÇÃO DE USUÁRIOS
+========================= */
+
+.avatar,
+.user-avatar {
+  background: var(--roxo);
+  color: white;
+  border-radius: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================
+   13. SETORES E CATEGORIAS
+========================= */
+
+.badge,
+.tag,
+.setor,
+.categoria {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: var(--lavanda-claro);
+  color: var(--roxo-escuro);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================
+   14. STATUS CLÍNICOS
+========================= */
+
+.verde,
+.status-normal {
   background: var(--verde);
   color: var(--verde-texto);
   padding: 6px 12px;
   border-radius: 8px;
-  font-size: 13px;
   font-weight: 600;
   display: inline-block;
 }
 
-/* STATUS DE ATENÇÃO */
-
-.amarelo {
+.amarelo,
+.status-atencao {
   background: var(--amarelo);
   color: var(--amarelo-texto);
   padding: 6px 12px;
   border-radius: 8px;
-  font-size: 13px;
   font-weight: 600;
   display: inline-block;
 }
 
-/* STATUS DE ALERTA */
-
-.vermelho {
+.vermelho,
+.status-alerta {
   background: var(--vermelho);
   color: var(--vermelho-texto);
   padding: 6px 12px;
   border-radius: 8px;
-  font-size: 13px;
   font-weight: 600;
   display: inline-block;
 }
 
-/* TABELAS */
+/* =========================
+   15. GESTÃO DE ESTOQUE
+========================= */
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--branco);
-  border-radius: 12px;
-  overflow: hidden;
+.estoque,
+.estoque-container {
+  background: var(--creme);
+  border: 1px solid var(--bege);
+  border-radius: 15px;
+  padding: 20px;
 }
 
-th {
-  background: var(--lilas-claro);
+.estoque h2,
+.estoque h3,
+.estoque-container h2,
+.estoque-container h3 {
   color: var(--roxo-escuro);
-  padding: 14px;
-  text-align: left;
 }
 
-td {
+.quantidade,
+.estoque-quantidade {
+  color: var(--verde-texto);
+  font-weight: 700;
+}
+
+/* =========================
+   16. MODAIS E ALERTAS
+========================= */
+
+.modal-content {
+  background: white;
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra-forte);
+}
+
+.alert,
+.alert-info {
+  background: var(--lavanda-claro);
+  color: var(--roxo-escuro);
+  border: 1px solid #D8C9E3;
+  border-radius: 11px;
   padding: 13px;
-  border-bottom: 1px solid var(--borda);
-  color: var(--texto);
 }
 
-/* LINKS */
+.alert-success {
+  background: var(--verde);
+  color: var(--verde-texto);
+}
+
+.alert-warning {
+  background: var(--amarelo);
+  color: var(--amarelo-texto);
+}
+
+.alert-danger {
+  background: var(--vermelho);
+  color: var(--vermelho-texto);
+}
+
+/* =========================
+   17. LINKS E ÍCONES
+========================= */
 
 a {
-  color: var(--roxo-principal);
+  color: var(--roxo);
   text-decoration: none;
+  transition: .2s ease;
 }
 
 a:hover {
   color: var(--roxo-escuro);
 }
 
-/* RESPONSIVIDADE */
+i, svg {
+  transition: .2s ease;
+}
 
-@media (max-width: 768px) {
+/* =========================
+   18. BARRA DE ROLAGEM
+========================= */
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--creme-escuro);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--lavanda);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--roxo-medio);
+}
+
+/* =========================
+   19. ELEMENTOS DESABILITADOS
+========================= */
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================
+   20. RESPONSIVIDADE
+========================= */
+
+@media (max-width: 900px) {
 
   .container {
-    width: 95%;
-    padding: 18px;
-    margin: 15px auto;
+    width: 96%;
+    padding: 17px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .container {
+    padding: 13px;
+    margin: 10px auto;
+  }
+
+  .card,
+  .panel,
+  .painel {
+    padding: 14px;
   }
 
   h1 {
@@ -255,12 +619,7 @@ a:hover {
     font-size: 20px;
   }
 
-  .card {
-    padding: 15px;
-  }
-
-  table {
-    display: block;
-    overflow-x: auto;
+  button {
+    max-width: 100%;
   }
 }
