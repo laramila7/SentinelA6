@@ -1,72 +1,266 @@
-body{
-  font-family: Arial;
-  background:#f4f6f9;
-  margin:0;
+
+/* ==========================================
+   SENTINELA - CARDIOLOGIA PEDIÁTRICA
+   IDENTIDADE VISUAL: LAVANDA & CHAMPAGNE
+========================================== */
+
+:root {
+  /* ROXOS */
+  --roxo-principal: #66517F;
+  --roxo-escuro: #49385F;
+  --roxo-medio: #8873A3;
+  --lavanda: #A995BD;
+  --lilas-claro: #E9E0EF;
+
+  /* BEGES */
+  --bege: #F2E8D9;
+  --bege-claro: #FAF7F1;
+  --champagne: #D8C5A5;
+  --bege-escuro: #9C8568;
+
+  /* STATUS */
+  --verde: #E1F0E6;
+  --verde-texto: #387758;
+
+  --amarelo: #FFF0D5;
+  --amarelo-texto: #A57932;
+
+  --vermelho: #F8E3E3;
+  --vermelho-texto: #B84F58;
+
+  /* GERAIS */
+  --fundo: #F7F5F2;
+  --branco: #FFFFFF;
+  --texto: #51485B;
+  --texto-suave: #92889A;
+  --borda: #EAE3EC;
+
+  --sombra: 0 5px 20px rgba(83, 65, 103, 0.08);
 }
 
-.container{
-  width:90%;
-  max-width:900px;
-  margin:20px auto;
-  background:white;
-  padding:20px;
-  border-radius:12px;
-  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+/* CONFIGURAÇÃO GERAL */
+
+* {
+  box-sizing: border-box;
 }
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* CONTAINER PRINCIPAL */
+
+.container {
+  width: 92%;
+  max-width: 1100px;
+  margin: 30px auto;
+  background: var(--branco);
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra);
+}
+
+/* TÍTULOS */
+
+h1, h2, h3, h4 {
+  color: var(--roxo-escuro);
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 23px;
+}
+
+h3 {
+  font-size: 19px;
+}
+
+/* CAMPOS DE PREENCHIMENTO */
 
 input,
 select,
-textarea,
-button{
-  width:100%;
-  padding:12px;
-  margin-top:10px;
-  border-radius:8px;
-  border:1px solid #ccc;
-  font-size:16px;
+textarea {
+  width: 100%;
+  padding: 13px 15px;
+  margin-top: 10px;
+  border-radius: 11px;
+  border: 1px solid var(--borda);
+  background: var(--bege-claro);
+  color: var(--texto);
+  font-size: 15px;
+  outline: none;
+  transition: all 0.25s ease;
 }
 
-textarea{
-  min-height:100px;
-  resize:none;
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--lavanda);
+  background: var(--branco);
+  box-shadow: 0 0 0 3px rgba(169, 149, 189, 0.18);
 }
 
-button{
-  background:#3498db;
-  color:white;
-  border:none;
-  cursor:pointer;
+input::placeholder,
+textarea::placeholder {
+  color: #A99EAD;
 }
 
-button:hover{
-  background:#2980b9;
+/* ÁREA DE TEXTO */
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
 }
 
-.card{
-  border:1px solid #ddd;
-  padding:15px;
-  margin:15px 0;
-  border-radius:10px;
-  background:white;
-  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+/* BOTÕES */
+
+button {
+  width: 100%;
+  padding: 13px 18px;
+  margin-top: 12px;
+  border-radius: 11px;
+  border: none;
+  background: var(--roxo-principal);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(102, 81, 127, 0.16);
 }
 
-.verde{
-  background:#2ecc71;
-  color:white;
-  padding:5px 10px;
-  border-radius:6px;
+button:hover {
+  background: var(--roxo-escuro);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(73, 56, 95, 0.18);
 }
 
-.amarelo{
-  background:#f1c40f;
-  padding:5px 10px;
-  border-radius:6px;
+button:active {
+  transform: scale(0.98);
 }
 
-.vermelho{
-  background:#e74c3c;
-  color:white;
-  padding:5px 10px;
-  border-radius:6px;
+/* CARDS */
+
+.card {
+  border: 1px solid var(--borda);
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 16px;
+  background: var(--branco);
+  box-shadow: var(--sombra);
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  border-color: var(--lavanda);
+  box-shadow: 0 8px 24px rgba(83, 65, 103, 0.12);
+}
+
+/* STATUS NORMAL */
+
+.verde {
+  background: var(--verde);
+  color: var(--verde-texto);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* STATUS DE ATENÇÃO */
+
+.amarelo {
+  background: var(--amarelo);
+  color: var(--amarelo-texto);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* STATUS DE ALERTA */
+
+.vermelho {
+  background: var(--vermelho);
+  color: var(--vermelho-texto);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* TABELAS */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--branco);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th {
+  background: var(--lilas-claro);
+  color: var(--roxo-escuro);
+  padding: 14px;
+  text-align: left;
+}
+
+td {
+  padding: 13px;
+  border-bottom: 1px solid var(--borda);
+  color: var(--texto);
+}
+
+/* LINKS */
+
+a {
+  color: var(--roxo-principal);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--roxo-escuro);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+  .container {
+    width: 95%;
+    padding: 18px;
+    margin: 15px auto;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
 }
