@@ -1,7 +1,6 @@
-
 /* =====================================================
    SENTINELA | CARDIOLOGIA PEDIÁTRICA
-   IDENTIDADE: LAVANDA, ROXO E CHAMPAGNE
+   IDENTIDADE: LAVANDA, ROXO E CHAMPAGNE (VERSÃO ARTÍSTICA & DIVA)
    PERSONALIZAÇÃO GERAL DA INTERFACE
 ===================================================== */
 
@@ -34,11 +33,11 @@
   --sombra: 0 4px 18px rgba(75, 54, 91, .07);
   --sombra-forte: 0 7px 24px rgba(75, 54, 91, .12);
 
-  --raio: 15px;
+  --raio: 18px;
 }
 
 /* =========================
-   1. CONFIGURAÇÃO GERAL
+1. CONFIGURAÇÃO GERAL & ESTAMPAS ARTÍSTICAS
 ========================= */
 
 * {
@@ -51,19 +50,26 @@ html {
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--creme);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: var(--creme);
+  /* Estampa artística sutil com corações e poeira estelar ao fundo */
+  background-image: 
+    radial-gradient(var(--lavanda) 0.75px, transparent 0.75px), 
+    radial-gradient(var(--champagne) 0.75px, var(--creme) 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
   color: var(--texto);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 main {
-  background: var(--creme);
+  background: transparent;
 }
 
 h1, h2, h3, h4, h5, h6 {
   color: var(--roxo-escuro);
   font-weight: 700;
+  letter-spacing: -0.3px;
 }
 
 p, label, span {
@@ -75,7 +81,7 @@ small {
 }
 
 /* =========================
-   2. CABEÇALHOS E NAVEGAÇÃO
+2. CABEÇALHOS E NAVEGAÇÃO
 ========================= */
 
 header,
@@ -85,6 +91,8 @@ nav,
 .menu-superior {
   background: var(--roxo-escuro);
   color: white;
+  border-bottom: 3px solid var(--lavanda);
+  box-shadow: var(--sombra);
 }
 
 header h1,
@@ -100,21 +108,22 @@ nav a,
 .navbar a {
   color: white;
   transition: .25s ease;
+  position: relative;
 }
 
 nav a:hover,
 .navbar a:hover {
-  color: var(--bege);
+  color: var(--champagne);
 }
 
 hr {
   border: 0;
-  border-top: 1px solid var(--borda);
+  border-top: 1px dashed var(--lavanda);
   margin: 20px 0;
 }
 
 /* =========================
-   3. PAINÉIS E SEÇÕES
+3. PAINÉIS E SEÇÕES (COM TOQUE Fofo DE CORAÇÃO)
 ========================= */
 
 .container,
@@ -128,11 +137,12 @@ article,
 }
 
 .container {
-  background: var(--branco);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--borda);
   box-shadow: var(--sombra);
-  padding: 25px;
-  margin: 20px auto;
+  padding: 30px;
+  margin: 25px auto;
   max-width: 1400px;
   width: 95%;
 }
@@ -142,10 +152,11 @@ article,
 .painel {
   background: var(--branco);
   border: 1px solid var(--borda);
-  padding: 20px;
-  margin: 16px 0;
+  padding: 22px;
+  margin: 18px 0;
   box-shadow: var(--sombra);
-  transition: .25s ease;
+  transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
 }
 
 .card:hover,
@@ -153,10 +164,11 @@ article,
 .painel:hover {
   border-color: var(--lavanda);
   box-shadow: var(--sombra-forte);
+  transform: translateY(-3px);
 }
 
 /* =========================
-   4. CABEÇALHOS DOS PAINÉIS
+4. CABEÇALHOS DOS PAINÉIS (COM LOGO DE CORAÇÃO FOFINHA)
 ========================= */
 
 .card-header,
@@ -165,23 +177,42 @@ article,
   background: var(--lavanda-claro);
   color: var(--roxo-escuro);
   border-bottom: 1px solid var(--borda);
-  padding: 15px 20px;
-  border-radius: 14px 14px 0 0;
+  padding: 16px 22px;
+  border-radius: calc(var(--raio) - 2px) calc(var(--raio) - 2px) 0 0;
   font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Adicionando um coraçãozinho artístico fofo antes do título dos painéis automaticamente */
+.card-header::before,
+.panel-header::before,
+.painel-header::before {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='%23655080' stroke='%23655080' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'%3E%3C/path%3E%3C/svg%3E");
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse-heart 2s infinite ease-in-out;
+}
+
+@keyframes pulse-heart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
 }
 
 /* =========================
-   5. ACESSO RÁPIDO AOS SETORES
+5. ACESSO RÁPIDO AOS SETORES
 ========================= */
 
 .acessos,
 .acesso-rapido,
 .quick-access {
-  background: var(--bege-claro, var(--creme-escuro));
+  background: var(--creme-escuro);
   border: 1px solid var(--bege);
-  border-radius: 17px;
-  padding: 20px;
-  margin-bottom: 22px;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 25px;
 }
 
 .acessos a,
@@ -193,8 +224,8 @@ article,
   background: var(--lavanda-claro);
   color: var(--roxo-escuro);
   border: 1px solid #D8C9E3;
-  border-radius: 11px;
-  padding: 11px 16px;
+  border-radius: 13px;
+  padding: 12px 18px;
   font-weight: 600;
   transition: .25s ease;
 }
@@ -211,7 +242,7 @@ article,
 }
 
 /* =========================
-   6. FORMULÁRIOS
+6. FORMULÁRIOS
 ========================= */
 
 form {
@@ -222,13 +253,13 @@ input,
 select,
 textarea {
   width: 100%;
-  padding: 13px 15px;
+  padding: 14px 16px;
   margin-top: 8px;
   border: 1px solid #DED4E5;
-  border-radius: 11px;
+  border-radius: 13px;
   background: #FFFEFC;
   color: var(--texto);
-  font-family: Arial, sans-serif;
+  font-family: inherit;
   font-size: 14px;
   outline: none;
   transition: .25s ease;
@@ -245,7 +276,7 @@ select:focus,
 textarea:focus {
   border-color: var(--roxo-medio);
   background: white;
-  box-shadow: 0 0 0 3px rgba(133, 112, 159, .15);
+  box-shadow: 0 0 0 4px rgba(133, 112, 159, .15);
 }
 
 input::placeholder,
@@ -267,15 +298,15 @@ label {
 }
 
 /* =========================
-   7. BOTÕES PRINCIPAIS
+7. BOTÕES PRINCIPAIS
 ========================= */
 
 button,
 .btn,
 .botao {
   border: none;
-  border-radius: 11px;
-  padding: 12px 17px;
+  border-radius: 13px;
+  padding: 13px 20px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -287,7 +318,7 @@ button[type="submit"],
 .btn-principal {
   background: var(--roxo);
   color: white;
-  box-shadow: 0 4px 10px rgba(101, 80, 128, .17);
+  box-shadow: 0 4px 12px rgba(101, 80, 128, .2);
 }
 
 button[type="submit"]:hover,
@@ -295,6 +326,7 @@ button[type="submit"]:hover,
 .btn-principal:hover {
   background: var(--roxo-escuro);
   transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(101, 80, 128, .3);
 }
 
 button:focus-visible,
@@ -307,7 +339,7 @@ textarea:focus-visible {
 }
 
 /* =========================
-   8. BOTÕES SECUNDÁRIOS
+8. BOTÕES SECUNDÁRIOS
 ========================= */
 
 .btn-secondary,
@@ -325,7 +357,7 @@ textarea:focus-visible {
 }
 
 /* =========================
-   9. BOTÕES DE ATUALIZAÇÃO
+9. BOTÕES DE ATUALIZAÇÃO
 ========================= */
 
 .btn-atualizar,
@@ -336,7 +368,7 @@ textarea:focus-visible {
 }
 
 /* =========================
-   10. BOTÕES DE EXCLUSÃO
+10. BOTÕES DE EXCLUSÃO
 ========================= */
 
 .btn-danger,
@@ -354,7 +386,7 @@ textarea:focus-visible {
 }
 
 /* =========================
-   11. TABELAS
+11. TABELAS
 ========================= */
 
 table {
@@ -362,7 +394,7 @@ table {
   border-collapse: separate;
   border-spacing: 0;
   background: white;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--borda);
 }
@@ -374,17 +406,17 @@ thead {
 th {
   background: var(--lavanda-claro);
   color: var(--roxo-escuro);
-  padding: 15px;
+  padding: 16px;
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: .4px;
+  letter-spacing: .5px;
   text-align: left;
   border-bottom: 1px solid var(--borda);
 }
 
 td {
-  padding: 14px;
+  padding: 15px;
   color: var(--texto);
   border-bottom: 1px solid #F0EBF2;
   font-size: 14px;
@@ -403,22 +435,23 @@ tbody tr:last-child td {
 }
 
 /* =========================
-   12. IDENTIFICAÇÃO DE USUÁRIOS
+12. IDENTIFICAÇÃO DE USUÁRIOS
 ========================= */
 
 .avatar,
 .user-avatar {
   background: var(--roxo);
   color: white;
-  border-radius: 12px;
+  border-radius: 14px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 2px 8px rgba(101, 80, 128, 0.2);
 }
 
 /* =========================
-   13. SETORES E CATEGORIAS
+13. SETORES E CATEGORIAS
 ========================= */
 
 .badge,
@@ -426,8 +459,8 @@ tbody tr:last-child td {
 .setor,
 .categoria {
   display: inline-block;
-  padding: 6px 11px;
-  border-radius: 9px;
+  padding: 6px 12px;
+  border-radius: 10px;
   background: var(--lavanda-claro);
   color: var(--roxo-escuro);
   font-size: 12px;
@@ -435,7 +468,7 @@ tbody tr:last-child td {
 }
 
 /* =========================
-   14. STATUS CLÍNICOS
+14. STATUS CLÍNICOS
 ========================= */
 
 .verde,
@@ -443,7 +476,7 @@ tbody tr:last-child td {
   background: var(--verde);
   color: var(--verde-texto);
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-weight: 600;
   display: inline-block;
 }
@@ -453,7 +486,7 @@ tbody tr:last-child td {
   background: var(--amarelo);
   color: var(--amarelo-texto);
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-weight: 600;
   display: inline-block;
 }
@@ -463,21 +496,21 @@ tbody tr:last-child td {
   background: var(--vermelho);
   color: var(--vermelho-texto);
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-weight: 600;
   display: inline-block;
 }
 
 /* =========================
-   15. GESTÃO DE ESTOQUE
+15. GESTÃO DE ESTOQUE
 ========================= */
 
 .estoque,
 .estoque-container {
   background: var(--creme);
   border: 1px solid var(--bege);
-  border-radius: 15px;
-  padding: 20px;
+  border-radius: 18px;
+  padding: 22px;
 }
 
 .estoque h2,
@@ -494,13 +527,14 @@ tbody tr:last-child td {
 }
 
 /* =========================
-   16. MODAIS E ALERTAS
+16. MODAIS E ALERTAS
 ========================= */
 
 .modal-content {
   background: white;
   border: 1px solid var(--borda);
   box-shadow: var(--sombra-forte);
+  border-radius: 20px;
 }
 
 .alert,
@@ -508,8 +542,8 @@ tbody tr:last-child td {
   background: var(--lavanda-claro);
   color: var(--roxo-escuro);
   border: 1px solid #D8C9E3;
-  border-radius: 11px;
-  padding: 13px;
+  border-radius: 13px;
+  padding: 14px;
 }
 
 .alert-success {
@@ -528,7 +562,7 @@ tbody tr:last-child td {
 }
 
 /* =========================
-   17. LINKS E ÍCONES
+17. LINKS E ÍCONES
 ========================= */
 
 a {
@@ -546,12 +580,12 @@ i, svg {
 }
 
 /* =========================
-   18. BARRA DE ROLAGEM
+18. BARRA DE ROLAGEM ESTILIZADA
 ========================= */
 
 ::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
@@ -568,7 +602,7 @@ i, svg {
 }
 
 /* =========================
-   19. ELEMENTOS DESABILITADOS
+19. ELEMENTOS DESABILITADOS
 ========================= */
 
 button:disabled,
@@ -581,14 +615,13 @@ textarea:disabled {
 }
 
 /* =========================
-   20. RESPONSIVIDADE
+20. RESPONSIVIDADE
 ========================= */
 
 @media (max-width: 900px) {
-
   .container {
     width: 96%;
-    padding: 17px;
+    padding: 18px;
   }
 
   table {
@@ -599,20 +632,19 @@ textarea:disabled {
 }
 
 @media (max-width: 600px) {
-
   .container {
-    padding: 13px;
+    padding: 14px;
     margin: 10px auto;
   }
 
   .card,
   .panel,
   .painel {
-    padding: 14px;
+    padding: 15px;
   }
 
   h1 {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   h2 {
